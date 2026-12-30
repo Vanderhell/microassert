@@ -306,18 +306,24 @@ static uint32_t panic_clock(void)
     return 99u;
 }
 
+/* The public callback type requires void *ctx, even for read-only context. */
+// cppcheck-suppress constParameterCallback
 static void child_reset_log_then_return(void *ctx)
 {
     const char *path = (const char *)ctx;
     append_log_line(path, "reset");
 }
 
+/* The public callback type requires void *ctx, even for read-only context. */
+// cppcheck-suppress constParameterCallback
 static void child_halt_log_then_return(void *ctx)
 {
     const char *path = (const char *)ctx;
     append_log_line(path, "halt");
 }
 
+/* The public callback type requires void *ctx, even for read-only context. */
+// cppcheck-suppress constParameterCallback
 static void child_halt_log_then_exit(void *ctx)
 {
     const char *path = (const char *)ctx;
@@ -325,6 +331,8 @@ static void child_halt_log_then_exit(void *ctx)
     exit(0);
 }
 
+/* The public callback type requires void *ctx, even for read-only context. */
+// cppcheck-suppress constParameterCallback
 static void child_reset_panic(void *ctx)
 {
     const char *path = (const char *)ctx;
