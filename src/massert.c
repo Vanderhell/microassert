@@ -148,7 +148,8 @@ static void massert_copy_event_to_history(const massert_info_t *info,
     entry->file_truncated = massert_copy_text(entry->file, sizeof(entry->file), info->file);
     entry->func_truncated = massert_copy_text(entry->func, sizeof(entry->func), info->func);
     entry->expr_truncated = massert_copy_text(entry->expr, sizeof(entry->expr), info->expr);
-    entry->message_truncated = massert_copy_text(entry->msg, sizeof(entry->msg), info->msg);
+    entry->message_truncated = massert_copy_text(entry->msg, sizeof(entry->msg), info->msg) ||
+                               info->message_truncated;
     entry->format_failed = info->format_failed;
 }
 

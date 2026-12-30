@@ -938,6 +938,9 @@ TEST(test_message_truncation_and_exact_fit) {
     ASSERT_FALSE(g_last_info.message_truncated);
     ASSERT_FALSE(g_last_info.format_failed);
     ASSERT_EQ(MASSERT_MESSAGE_CAPACITY - 1u, strlen(g_last_info.msg));
+    ASSERT_EQ(1u, massert_history_count(&fixture.ma));
+    ASSERT_FALSE(massert_history_at(&fixture.ma, 0u)->message_truncated);
+    ASSERT_STR_EQ(exact, massert_history_at(&fixture.ma, 0u)->msg);
 
     for (i = 0u; i < sizeof(long_msg) - 1u; i++) {
         long_msg[i] = 'B';
@@ -946,6 +949,10 @@ TEST(test_message_truncation_and_exact_fit) {
     massert_fire(&fixture.ma, MASSERT_SEVERITY_WARN, "msg.c", 3u, "msg", NULL, 0u, "%s", long_msg);
     ASSERT_TRUE(g_last_info.message_truncated);
     ASSERT_EQ(MASSERT_MESSAGE_CAPACITY - 1u, strlen(g_last_info.msg));
+    ASSERT_EQ(2u, massert_history_count(&fixture.ma));
+    ASSERT_TRUE(massert_history_at(&fixture.ma, 0u)->message_truncated);
+    ASSERT_STR_EQ(g_last_info.msg, massert_history_at(&fixture.ma, 0u)->msg);
+    ASSERT_FALSE(massert_history_at(&fixture.ma, 1u)->message_truncated);
 }
 
 TEST(test_macro_evaluation)
