@@ -86,7 +86,7 @@ static void test_fail(const char *file, int line, const char *message)
     const char *_actual = (actual); \
     if (_expected == NULL || _actual == NULL || strcmp(_expected, _actual) != 0) { \
         char buffer[256]; \
-        snprintf(buffer, sizeof(buffer), "expected \"%s\", got \"%s\"", \
+        snprintf(buffer, sizeof(buffer), "expected \"%.100s\", got \"%.100s\"", \
                  _expected != NULL ? _expected : "(null)", \
                  _actual != NULL ? _actual : "(null)"); \
         test_fail(__FILE__, __LINE__, buffer); \
@@ -1159,6 +1159,8 @@ static void run_case(const char *name, test_fn_t fn)
     tests_run++;
     printf("  %-55s ", name);
     fn();
+    /* The callback may call test_fail(), which changes tests_failed. */
+    // cppcheck-suppress knownConditionTrueFalse
     if (tests_failed == before_failures) {
         printf("PASS\n");
         tests_passed++;
